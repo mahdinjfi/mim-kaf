@@ -427,7 +427,7 @@ async function serveStatic(req, res, pathname) {
   }
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   try {
     const pathname = routePath(req);
     if (pathname.startsWith("/api/")) return await handleApi(req, res, pathname);
@@ -435,10 +435,17 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     sendJson(res, 500, { message: error.message || "خطای داخلی سرور رخ داد" });
   }
-});
+}
 
-ensureDb().then(() => {
-  server.listen(PORT, () => {
-    console.log(`Mim Kaf is running: http://localhost:${PORT}`);
+const server = http.createServer(handleRequest);
+
+if (require.main === module) {
+  ensureDb().then(() => {
+    server.listen(PORT, () => {
+      console.log(`Mim Kaf is running: http://localhost:${PORT}`);
+    });
   });
-});
+}
+
+module.exports = handleRequest;
+module.exports.default = handleRequest;

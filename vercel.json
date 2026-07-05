@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server/server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "server/server.js" },
+    { "src": "/services/?", "dest": "/services.html" },
+    { "src": "/request/?", "dest": "/request.html" },
+    { "src": "/news/?", "dest": "/news.html" },
+    { "src": "/about/?", "dest": "/about.html" },
+    { "src": "/contact/?", "dest": "/contact.html" },
+    { "src": "/admin/?", "dest": "/admin.html" },
+    { "src": "/login/?", "dest": "/login.html" },
+    { "src": "/(.*)", "dest": "server/server.js" }
+  ]
+}
