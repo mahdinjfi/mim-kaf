@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ورود به پنل مدیریت میم کاف">
+  <title>ورود مدیر | میم کاف</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>ورود به حساب مدیریت</span><a href="/">بازگشت به سایت</a></div></div>
+  <header class="navbar"><div class="container"><a class="brand" href="/"><span class="logo">MIM KAF</span><span>میم کاف</span></a><nav class="navlinks"><a href="/">خانه</a><a href="/services">خدمات</a><a href="/request">ثبت درخواست</a><a href="/news">اطلاعیه‌ها</a><a href="/about">درباره ما</a><a href="/contact">تماس با ما</a><a href="/admin">مدیریت</a></nav></div></header>
+  <main class="auth-page">
+    <div class="container auth-grid">
+      <section class="auth-hero">
+        <span class="badge">ورود امن</span>
+        <h2>ورود به پنل مدیریت میم کاف</h2>
+        <p>برای مدیریت درخواست‌ها، لطفاً با نام کاربری و رمز عبور خود وارد شوید. این صفحه ساده، زیبا و کاملاً ریسپانسیو طراحی شده است.</p>
+        <div class="auth-notice">
+          <p>نام کاربری: <strong>REZAIE</strong></p>
+          <p>رمز عبور: <strong>12345</strong></p>
+        </div>
+      </section>
+      <section class="auth-card">
+        <h2>فرم ورود</h2>
+        <form id="login-form">
+          <div class="field">
+            <label for="username">نام کاربری</label>
+            <input id="username" name="username" type="text" autocomplete="username" required placeholder="REZAIE">
+          </div>
+          <div class="field">
+            <label for="password">رمز عبور</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="12345">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">ورود به پنل</button>
+            <a class="btn btn-ghost" href="/">بازگشت به سایت</a>
+          </div>
+          <div id="login-message" class="message"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="container"><p>میرم کاف | ورود امن مدیریت</p></div></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

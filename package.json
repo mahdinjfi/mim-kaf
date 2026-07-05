@@ -1,0 +1,18 @@
+{
+  "name": "mim-kaf",
+  "version": "1.0.0",
+  "description": "وب‌سایت کامل و RTL خدمات اینترنت کافه میم کاف",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [
+    "persian",
+    "rtl",
+    "internet-cafe",
+    "mim-kaf"
+  ],
+  "author": "",
+  "license": "MIT"
+}

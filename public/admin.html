@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="پنل مدیریت درخواست‌های ثبت‌شده میم کاف."><title>پنل مدیریت | میم کاف</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+  <div class="topbar"><div class="container"><span>پنل ساده مدیریت درخواست‌ها</span><a href="/">بازگشت به سایت</a></div></div>
+  <header class="navbar"><div class="container"><a class="brand" href="/"><span class="logo">MIM KAF</span><span>میم کاف</span></a><nav class="navlinks"><a href="/">خانه</a><a href="/services">خدمات</a><a href="/request">ثبت درخواست</a><a href="/news">اطلاعیه‌ها</a><a href="/about">درباره ما</a><a href="/contact">تماس با ما</a><a href="/admin">مدیریت</a></nav></div></header>
+  <main><section class="page-title"><div class="container"><span class="badge">مدیریت</span><h1>درخواست‌های ثبت‌شده</h1><p class="lead">در این بخش می‌توانید درخواست‌ها را جست‌وجو، فیلتر، مشاهده و وضعیت آن‌ها را مدیریت کنید.</p></div></section><section class="section"><div class="container"><div class="admin-toolbar"><input id="admin-search" placeholder="جست‌وجو بر اساس نام، تلفن یا خدمت"><select id="admin-status"></select><button id="admin-refresh" class="btn btn-primary">به‌روزرسانی</button><button id="logout-button" class="btn btn-accent">خروج</button></div><div class="table-wrap"><table><thead><tr><th>مشتری</th><th>خدمت</th><th>وضعیت فعلی</th><th>تاریخ ثبت</th><th>تغییر وضعیت</th><th>جزئیات</th></tr></thead><tbody id="requests-table"></tbody></table></div></div></section></main>
+  <div id="request-modal" class="modal"><div class="card modal-card" id="modal-body"></div></div>
+  <footer class="footer"><div class="container"><p>میم کاف | پنل داخلی مدیریت درخواست‌ها</p></div></footer><script src="/app.js"></script>
+</body></html>
