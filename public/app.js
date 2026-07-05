@@ -41,6 +41,30 @@ function setActiveNav() {
   });
 }
 
+function setupMobileNav() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".navlinks");
+  if (!toggle || !nav) return;
+
+  const closeNav = () => {
+    nav.classList.remove("open");
+    toggle.classList.remove("active");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.classList.toggle("active", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", event => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
+  });
+
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeNav));
+}
+
 async function renderServices(targetId, options = {}) {
   const target = document.getElementById(targetId);
   if (!target) return;
@@ -213,6 +237,7 @@ async function setupAdmin() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setActiveNav();
+  setupMobileNav();
   renderServices("featured-services", { featured: true });
   renderServices("all-services", { full: true });
   renderAnnouncements("home-announcements", 2);
