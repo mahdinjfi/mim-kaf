@@ -376,11 +376,17 @@ async function handleApi(req, res, pathname) {
 }
 
 async function serveStatic(req, res, pathname) {
-  if (pathname === "/logout") {
+  const normalizedPathname = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  if (normalizedPathname !== pathname) {
+    res.writeHead(301, { Location: normalizedPathname });
+    return res.end();
+  }
+
+  if (normalizedPathname === "/logout") {
     return handleLogout(req, res);
   }
 
-  if (pathname === "/admin") {
+  if (normalizedPathname === "/admin") {
     const auth = requirePageAuth(req, res);
     if (!auth) return;
   }
@@ -395,7 +401,7 @@ async function serveStatic(req, res, pathname) {
     "/admin": "admin.html",
     "/login": "login.html"
   };
-  const target = routes[pathname] || pathname.replace(/^\//, "");
+  const target = routes[normalizedPathname] || normalizedPathname.replace(/^\//, "");
   const filePath = path.normalize(path.join(PUBLIC_DIR, target));
   if (!filePath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403);
